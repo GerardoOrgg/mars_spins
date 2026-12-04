@@ -5,8 +5,9 @@ const DURACION_GIRO = 4200;
 const COLORES = { rojo: '#c0392b', negro: '#1a1a2e', verde: '#059669' };
 
 let saldo = 0;
-let color = 'rojo';
-let apuesta = 0;
+let color = null;
+let ficha = 0;
+const elegidos = new Set();
 let girando = false;
 let casillas = [];
 let giroRueda = 0;
@@ -25,9 +26,27 @@ function mostrarMensaje(texto, tipo = 'info') {
   $('mensaje').className = 'msg-resultado ' + tipo;
 }
 
+function cantidadApuestas() {
+  return elegidos.size + (color ? 1 : 0);
+}
+
+function totalApuesta() {
+  return ficha * cantidadApuestas();
+}
+
 function actualizar() {
-  $('apuesta').textContent = formatoDinero(apuesta);
-  $('btn-girar').disabled = girando || apuesta <= 0;
+  const partesDetalle = [];
+  if (elegidos.size > 0) {
+    partesDetalle.push(elegidos.size + (elegidos.size === 1 ? ' número' : ' números'));
+  }
+  if (color) {
+    partesDetalle.push(color);
+  }
+  $('apuesta').textContent = formatoDinero(totalApuesta());
+  $('apuesta-detalle').textContent = partesDetalle.length
+    ? partesDetalle.join(' + ') + (ficha ? ' · ' + formatoDinero(ficha) + ' c/u' : ' · elige una ficha')
+    : 'Sin apuestas';
+  $('btn-girar').disabled = girando || ficha <= 0 || cantidadApuestas() === 0 || totalApuesta() > saldo;
 }
 
 function punto(radio, grados) {
@@ -111,56 +130,86 @@ function mostrarNumero(indice) {
   bola.classList.add('revelar');
 }
 
-function agregarHistorial(indice) {
-  const p = partes(casillas[indice]);
-  const bolita = document.createElement('span');
-  bolita.className = p.color;
-  bolita.textContent = p.numero;
-  $('historial').prepend(bolita);
-  while ($('historial').children.length > 8) {
-    $('historial').lastChild.remove();
-  }
+function pintarHistorial(lista) {
+  $('historial').innerHTML = '';
+  lista.forEach(casilla => {
+    const p = partes(casilla);
+    const bolita = document.createElement('span');
+    bolita.className = p.color;
+    bolita.textContent = p.numero;
+    $('historial').appendChild(bolita);
+  });
 }
 
 function pintarArreglo() {
   $('arreglo').innerHTML = casillas.map((c, i) => {
     const p = partes(c);
-    return `<div class="celda ${p.color}" id="celda-${i}"><small>[${i}]</small>${p.numero}</div>`;
+    return `<div class="celda ${p.color}" id="celda-${i}" data-indice="${i}"><small>[${i}]</small>${p.numero}</div>`;
   }).join('');
+  document.querySelectorAll('.celda').forEach(celda => {
+    celda.addEventListener('click', () => {
+      if (girando) return;
+      const n = Number(celda.dataset.indice);
+      if (elegidos.has(n)) {
+        elegidos.delete(n);
+      } else {
+        elegidos.add(n);
+      }
+      celda.classList.toggle('elegida', elegidos.has(n));
+      actualizar();
+    });
+  });
+}
+
+function mostrarBusqueda(resultado) {
+  const numeros = resultado.numerosOrdenados;
+  if (!numeros.length) {
+    $('busqueda').hidden = true;
+    return;
+  }
+  $('busqueda').hidden = false;
+  $('ordenados').innerHTML = numeros.map((n, i) => {
+    const p = partes(casillas[n]);
+    const clase = i === resultado.posicionEncontrada ? ' encontrado' : '';
+    return `<div class="caja ${p.color}${clase}"><small>[${i}]</small>${n}</div>`;
+  }).join('');
+  $('busqueda-texto').textContent = resultado.posicionEncontrada >= 0
+    ? `Busqueda.binaria(numeros, ${resultado.indice}) = ${resultado.posicionEncontrada} → el ${resultado.indice} está en tus números`
+    : `Busqueda.binaria(numeros, ${resultado.indice}) = -1 → el ${resultado.indice} no está en tus números`;
 }
 
 document.querySelectorAll('.btn-color').forEach(btn => {
   btn.addEventListener('click', () => {
     if (girando) return;
-    color = btn.dataset.color;
-    document.querySelectorAll('.btn-color').forEach(b => b.classList.toggle('activo', b === btn));
+    color = color === btn.dataset.color ? null : btn.dataset.color;
+    document.querySelectorAll('.btn-color').forEach(b => b.classList.toggle('activo', b.dataset.color === color));
+    actualizar();
   });
 });
 
-document.querySelectorAll('.chip').forEach(ficha => {
-  ficha.addEventListener('click', () => {
+document.querySelectorAll('.chip').forEach(boton => {
+  boton.addEventListener('click', () => {
     if (girando) return;
-    const valor = Number(ficha.dataset.valor);
-    if (apuesta + valor > saldo) {
-      mostrarMensaje('No te alcanza el saldo para esa ficha', 'warn');
-      return;
-    }
-    apuesta += valor;
-    document.querySelectorAll('.chip').forEach(c => c.classList.remove('activa'));
-    ficha.classList.add('activa');
-    mostrarMensaje(`Apuesta ${formatoDinero(apuesta)} al ${color}`);
+    ficha = Number(boton.dataset.valor);
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('activa', c === boton));
     actualizar();
   });
 });
 
 $('btn-limpiar').addEventListener('click', () => {
   if (girando) return;
-  apuesta = 0;
-  document.querySelectorAll('.chip').forEach(c => c.classList.remove('activa'));
+  elegidos.clear();
+  color = null;
+  document.querySelectorAll('.celda.elegida').forEach(c => c.classList.remove('elegida'));
+  document.querySelectorAll('.btn-color').forEach(b => b.classList.remove('activo'));
   actualizar();
 });
 
 $('btn-girar').addEventListener('click', async () => {
+  if (totalApuesta() > saldo) {
+    mostrarMensaje('No te alcanza el saldo para esa apuesta', 'warn');
+    return;
+  }
   girando = true;
   actualizar();
   mostrarMensaje('No va más... ¡girando!');
@@ -169,7 +218,7 @@ $('btn-girar').addEventListener('click', async () => {
 
   let resultado;
   try {
-    resultado = await api('/api/ruleta/girar', { color, monto: apuesta });
+    resultado = await api('/api/ruleta/girar', { color, numeros: [...elegidos], monto: ficha });
   } catch (err) {
     girando = false;
     actualizar();
@@ -182,7 +231,8 @@ $('btn-girar').addEventListener('click', async () => {
   girando = false;
   mostrarNumero(resultado.indice);
   marcarCelda(resultado.indice);
-  agregarHistorial(resultado.indice);
+  pintarHistorial(resultado.historial);
+  mostrarBusqueda(resultado);
   saldo = resultado.saldo;
   mostrarSaldo(saldo);
 
@@ -192,17 +242,19 @@ $('btn-girar').addEventListener('click', async () => {
   } else {
     mostrarMensaje(`${salio} · Perdiste ${formatoDinero(resultado.apuesta)}`, 'warn');
   }
-  if (apuesta > saldo) apuesta = 0;
   actualizar();
 });
 
 (async () => {
   try {
-    const [cuenta, arreglo] = await Promise.all([cargarCuenta(), api('/api/ruleta/casillas')]);
+    const [cuenta, arreglo, historial] = await Promise.all([
+      cargarCuenta(), api('/api/ruleta/casillas'), api('/api/ruleta/historial')
+    ]);
     saldo = cuenta.saldo;
     casillas = arreglo;
     dibujarRueda();
     pintarArreglo();
+    pintarHistorial(historial);
   } catch (err) {
     mostrarMensaje(err.message, 'warn');
   }

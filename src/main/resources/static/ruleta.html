@@ -37,22 +37,22 @@
         <div class="bola espera" id="bola">?</div>
       </div>
       <div class="historial-wrap">
-        <span class="mini-lbl">Últimos resultados</span>
+        <span class="mini-lbl">Últimos 10 resultados · lista enlazada</span>
         <div class="historial" id="historial"></div>
       </div>
     </section>
 
     <section class="panel-apuesta">
       <div class="bloque">
-        <span class="mini-lbl">1. Elige color (paga 2x)</span>
+        <span class="mini-lbl">1. Color (opcional, paga 2x)</span>
         <div class="colores">
-          <button class="btn-color rojo activo" data-color="rojo">Rojo</button>
+          <button class="btn-color rojo" data-color="rojo">Rojo</button>
           <button class="btn-color negro" data-color="negro">Negro</button>
         </div>
       </div>
 
       <div class="bloque">
-        <span class="mini-lbl">2. Elige fichas</span>
+        <span class="mini-lbl">2. Ficha por apuesta</span>
         <div class="chips-row">
           <div class="chip c10"  data-valor="10">10</div>
           <div class="chip c50"  data-valor="50">50</div>
@@ -63,19 +63,26 @@
       </div>
 
       <div class="bloque">
-        <span class="mini-lbl">Apuesta</span>
+        <span class="mini-lbl">Apuesta total</span>
         <div class="apuesta-row">
           <span class="apuesta-monto" id="apuesta">$0</span>
-          <button class="btn-limpiar" id="btn-limpiar">Quitar</button>
+          <button class="btn-limpiar" id="btn-limpiar">Limpiar</button>
         </div>
+        <span class="apuesta-detalle" id="apuesta-detalle">Sin apuestas</span>
       </div>
     </section>
 
     <button class="btn-gold btn-girar" id="btn-girar" disabled>Girar ruleta</button>
-    <div class="msg-resultado info" id="mensaje">Elige un color y tus fichas</div>
+    <div class="msg-resultado info" id="mensaje">Toca tus números en el tablero o elige un color, y escoge una ficha</div>
+
+    <section class="busqueda" id="busqueda" hidden>
+      <span class="mini-lbl">Tus números · ordenamiento por inserción + búsqueda binaria</span>
+      <div class="ordenados" id="ordenados"></div>
+      <p class="busqueda-texto" id="busqueda-texto"></p>
+    </section>
 
     <section class="arreglo">
-      <span class="mini-lbl">Estructura: arreglo <code>ruleta[37]</code> · el servidor genera un índice al azar y accede en O(1)</span>
+      <span class="mini-lbl">3. Toca los números para apostar (pagan 36x) · arreglo <code>ruleta[37]</code>, acceso por índice en O(1)</span>
       <div class="arreglo-grid" id="arreglo"></div>
     </section>
 

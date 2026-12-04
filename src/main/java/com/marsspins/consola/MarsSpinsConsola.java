@@ -1,10 +1,14 @@
 package com.marsspins.consola;
 
+import com.marsspins.algoritmos.Busqueda;
+import com.marsspins.algoritmos.Ordenamiento;
+import com.marsspins.modelo.ListaEnlazada;
 import com.marsspins.modelo.Pila;
 import com.marsspins.modelo.TAD_CuentaUsuario;
 import com.marsspins.servicio.RuletaService;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -228,6 +232,92 @@ public class MarsSpinsConsola {
         System.out.println("=======================================================");
     }
 
+    static void demostracionPasoAPasoLista() {
+        System.out.println("\n=======================================================");
+        System.out.println("     DEMOSTRACION DE ESTRUCTURA DE DATOS: LISTA ENLAZADA");
+        System.out.println("=======================================================");
+
+        System.out.println("\n[1. EXPLICACION TEORICA Y JUSTIFICACION]");
+        System.out.println("  * Que datos almacena: El historial de los ultimos numeros de la ruleta.");
+        System.out.println("  * Cada nodo guarda un resultado y apunta al siguiente.");
+        System.out.println("  * Justificacion: El resultado nuevo se inserta al inicio en O(1)");
+        System.out.println("    y cuando hay mas de 10 se elimina el ultimo (el mas viejo).");
+
+        ListaEnlazada historial = new ListaEnlazada();
+        System.out.println("\n[2. INSERTAR AL INICIO (llegan resultados)]");
+        for (String r : new String[]{"17 - Negro", "0 - Verde", "32 - Rojo"}) {
+            System.out.println("  -> insertarAlInicio(\"" + r + "\")");
+            historial.insertarAlInicio(r);
+        }
+        historial.mostrar();
+
+        System.out.println("\n[3. OBTENER (consultar una posicion)]");
+        System.out.println("  -> obtener(0): " + historial.obtener(0) + " (el mas reciente)");
+        System.out.println("  -> Tamanio: " + historial.getTamanio());
+
+        System.out.println("\n[4. ELIMINAR EL ULTIMO (el mas viejo)]");
+        System.out.println("  -> eliminarUltimo(): " + historial.eliminarUltimo());
+        historial.mostrar();
+
+        System.out.println("\n=======================================================");
+        System.out.println("     FIN DE LA DEMOSTRACION DE LA LISTA                ");
+        System.out.println("=======================================================");
+    }
+
+    static void demostracionOrdenamientoYBusqueda() {
+        System.out.println("\n=======================================================");
+        System.out.println("  DEMOSTRACION: ORDENAMIENTO POR INSERCION Y BUSQUEDA BINARIA");
+        System.out.println("=======================================================");
+
+        int[] apostados = {32, 7, 0, 15, 26};
+        System.out.println("\n[1. NUMEROS QUE APOSTO EL JUGADOR (desordenados)]");
+        System.out.println("  " + Arrays.toString(apostados));
+
+        System.out.println("\n[2. ORDENAMIENTO POR INSERCION paso a paso]");
+        int[] copia = apostados.clone();
+        for (int i = 1; i < copia.length; i++) {
+            int actual = copia[i];
+            int j = i - 1;
+            while (j >= 0 && copia[j] > actual) {
+                copia[j + 1] = copia[j];
+                j--;
+            }
+            copia[j + 1] = actual;
+            System.out.println("  Paso " + i + ": se inserta el " + actual + " -> " + Arrays.toString(copia));
+        }
+        Ordenamiento.insercion(apostados);
+        System.out.println("  Resultado con Ordenamiento.insercion(): " + Arrays.toString(apostados));
+
+        for (int ganador : new int[]{15, 9}) {
+            System.out.println("\n[3. BUSQUEDA BINARIA del numero ganador " + ganador + "]");
+            int inicio = 0;
+            int fin = apostados.length - 1;
+            while (inicio <= fin) {
+                int medio = (inicio + fin) / 2;
+                System.out.println("  inicio=" + inicio + " fin=" + fin + " medio=" + medio
+                        + " -> se compara con " + apostados[medio]);
+                if (apostados[medio] == ganador) {
+                    break;
+                }
+                if (apostados[medio] < ganador) {
+                    inicio = medio + 1;
+                } else {
+                    fin = medio - 1;
+                }
+            }
+            int posicion = Busqueda.binaria(apostados, ganador);
+            if (posicion >= 0) {
+                System.out.println("  -> Busqueda.binaria() lo encontro en la posicion " + posicion + ": GANA");
+            } else {
+                System.out.println("  -> Busqueda.binaria() devolvio -1: el " + ganador + " no fue apostado");
+            }
+        }
+
+        System.out.println("\n=======================================================");
+        System.out.println("     FIN DE LA DEMOSTRACION DE LOS ALGORITMOS          ");
+        System.out.println("=======================================================");
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -255,6 +345,8 @@ public class MarsSpinsConsola {
             System.out.println("  2. Jugar Ruleta (Estructura: Arreglo O(1))");
             System.out.println("  3. Demostracion paso a paso de la Pila (Para Video)");
             System.out.println("  4. Consultar Saldo / TAD_CuentaUsuario");
+            System.out.println("  5. Demostracion paso a paso de la Lista enlazada (historial)");
+            System.out.println("  6. Demostracion de Ordenamiento por insercion y Busqueda binaria");
             System.out.println("  0. Salir");
             System.out.print("Selecciona una opcion: ");
 
@@ -275,6 +367,12 @@ public class MarsSpinsConsola {
                     break;
                 case "4":
                     cuenta.mostrarEstado();
+                    break;
+                case "5":
+                    demostracionPasoAPasoLista();
+                    break;
+                case "6":
+                    demostracionOrdenamientoYBusqueda();
                     break;
                 case "0":
                     salir = true;

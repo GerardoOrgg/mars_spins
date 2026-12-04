@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/ruleta")
 public class RuletaController {
@@ -28,9 +30,14 @@ public class RuletaController {
         return ruletaService.getCasillas();
     }
 
+    @GetMapping("/historial")
+    public List<String> historial() {
+        return ruletaService.getHistorial();
+    }
+
     @PostMapping("/girar")
     public ResultadoRuleta girar(@RequestBody Peticiones.ApuestaRuleta datos, HttpSession sesion) {
         TAD_CuentaUsuario cuenta = Sesion.cuentaActual(sesion, cuentaService);
-        return ruletaService.girar(cuenta, datos.color(), datos.monto());
+        return ruletaService.girar(cuenta, datos.color(), datos.numeros(), datos.monto());
     }
 }

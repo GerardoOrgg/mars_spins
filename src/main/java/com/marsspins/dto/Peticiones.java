@@ -1,5 +1,7 @@
 package com.marsspins.dto;
 
+import java.util.List;
+
 public final class Peticiones {
     private Peticiones() {}
 
@@ -9,5 +11,5 @@ public final class Peticiones {
 
     public record Apuesta(Double monto) {}
 
-    public record ApuestaRuleta(String color, Double monto) {}
+    public record ApuestaRuleta(String color, List<Integer> numeros, Double monto) {}
 }

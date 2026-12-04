@@ -1,5 +1,7 @@
 package com.marsspins.dto;
 
+import java.util.List;
+
 public record ResultadoRuleta(
         int indice,
         String casilla,
@@ -7,5 +9,9 @@ public record ResultadoRuleta(
         boolean gano,
         double apuesta,
         double ganancia,
-        double saldo
+        double saldo,
+        int[] numerosOrdenados,
+        int posicionEncontrada,
+        boolean acertoColor,
+        List<String> historial
 ) {}

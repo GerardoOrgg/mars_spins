@@ -254,3 +254,46 @@ body {
 .celda.marcada { opacity: 1; border-color: var(--gold); transform: scale(1.12); box-shadow: 0 0 14px rgba(245,190,56,0.55); }
 
 .bola.espera { background: #1e1b34; color: var(--gold); }
+
+.apuesta-detalle { display: block; font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+
+.celda { cursor: pointer; position: relative; }
+.celda:hover { opacity: 1; transform: translateY(-2px); }
+.celda.elegida {
+  opacity: 1;
+  border-color: #fff;
+  box-shadow: inset 0 0 0 2px var(--gold), 0 0 10px rgba(245,190,56,0.45);
+}
+.celda.elegida::after {
+  content: "";
+  position: absolute;
+  top: -5px; right: -5px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid #100d1e;
+}
+
+.busqueda {
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+  background: rgba(10,8,20,0.75);
+  border: 1px solid rgba(245,190,56,0.25);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px 12px;
+}
+.busqueda[hidden] { display: none; }
+.ordenados { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.caja {
+  min-width: 46px;
+  padding: 4px 6px 6px;
+  border-radius: 8px;
+  display: flex; flex-direction: column; align-items: center;
+  font-weight: 800; font-size: 1rem;
+  border: 2px solid transparent;
+  opacity: .75;
+}
+.caja small { font-size: 0.58rem; font-weight: 500; opacity: .7; }
+.caja.encontrado { opacity: 1; border-color: var(--gold); transform: scale(1.12); box-shadow: 0 0 16px rgba(245,190,56,0.6); }
+.busqueda-texto { font-family: 'Space Grotesk', monospace; font-size: 0.85rem; color: var(--gold); }
