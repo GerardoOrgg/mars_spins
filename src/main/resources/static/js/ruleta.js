@@ -190,7 +190,12 @@ document.querySelectorAll('.btn-color').forEach(btn => {
 document.querySelectorAll('.chip').forEach(boton => {
   boton.addEventListener('click', () => {
     if (girando) return;
-    ficha = Number(boton.dataset.valor);
+    const valor = Number(boton.dataset.valor);
+    if ((ficha + valor) * Math.max(1, cantidadApuestas()) > saldo) {
+      mostrarMensaje('No te alcanza el saldo para esa ficha', 'warn');
+      return;
+    }
+    ficha += valor;
     document.querySelectorAll('.chip').forEach(c => c.classList.toggle('activa', c === boton));
     actualizar();
   });
@@ -200,6 +205,8 @@ $('btn-limpiar').addEventListener('click', () => {
   if (girando) return;
   elegidos.clear();
   color = null;
+  ficha = 0;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('activa'));
   document.querySelectorAll('.celda.elegida').forEach(c => c.classList.remove('elegida'));
   document.querySelectorAll('.btn-color').forEach(b => b.classList.remove('activo'));
   actualizar();
@@ -262,7 +269,7 @@ $('btn-girar').addEventListener('click', async () => {
 })();
 
 mostrarReglas('ruleta', 'Ruleta', [
-  'Elige una ficha de 10 a 500.',
+  'Toca las fichas para armar tu apuesta por número o color: se van sumando (por ejemplo 500 + 500 = 1,000).',
   'Toca uno o varios números: si sale uno de los tuyos, ganas 36 veces la ficha.',
   'También puedes apostar a rojo o negro: si atinas, ganas 2 veces la ficha.',
   'Cada número y el color cuentan como una apuesta: se cobra una ficha por cada una.',

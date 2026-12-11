@@ -103,11 +103,23 @@ async function jugar() {
 document.querySelectorAll('.chip').forEach(chip => {
   chip.addEventListener('click', () => {
     if (jugando) return;
+    const valor = Number(chip.dataset.valor);
+    if (ficha + valor > saldo) {
+      mostrarMensaje('No te alcanza el saldo para esa ficha', 'warn');
+      return;
+    }
     document.querySelectorAll('.chip').forEach(c => c.classList.remove('activa'));
     chip.classList.add('activa');
-    ficha = Number(chip.dataset.valor);
+    ficha += valor;
     actualizar();
   });
+});
+
+$('btn-limpiar').addEventListener('click', () => {
+  if (jugando) return;
+  ficha = 0;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('activa'));
+  actualizar();
 });
 
 $('btn-jugar').addEventListener('click', jugar);
@@ -130,7 +142,7 @@ async function iniciar() {
 iniciar();
 
 mostrarReglas('tragamonedas', 'Tragamonedas', [
-  'Elige una ficha y presiona Jugar.',
+  'Toca las fichas para armar tu apuesta (se van sumando) y presiona Jugar.',
   'Si los 3 rodillos salen iguales, ganas según la tabla de premios.',
   'Si salen 2 iguales, recuperas tu ficha.',
   'Si no sale ninguno igual, pierdes la ficha.'

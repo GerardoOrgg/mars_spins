@@ -21,6 +21,7 @@ function mostrarMensaje(texto, tipo = 'info') {
 }
 
 function actualizar() {
+  $('apuesta').textContent = formatoDinero(ficha);
   $('btn-tirar').disabled = tirando || !apuesta || ficha <= 0 || ficha > saldo;
 }
 
@@ -107,11 +108,23 @@ document.querySelectorAll('.btn-opcion').forEach(btn => {
 document.querySelectorAll('.chip').forEach(chip => {
   chip.addEventListener('click', () => {
     if (tirando) return;
+    const valor = Number(chip.dataset.valor);
+    if (ficha + valor > saldo) {
+      mostrarMensaje('No te alcanza el saldo para esa ficha', 'warn');
+      return;
+    }
     document.querySelectorAll('.chip').forEach(c => c.classList.remove('activa'));
     chip.classList.add('activa');
-    ficha = Number(chip.dataset.valor);
+    ficha += valor;
     actualizar();
   });
+});
+
+$('btn-limpiar').addEventListener('click', () => {
+  if (tirando) return;
+  ficha = 0;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('activa'));
+  actualizar();
 });
 
 $('btn-tirar').addEventListener('click', tirar);
@@ -132,7 +145,7 @@ async function iniciar() {
 iniciar();
 
 mostrarReglas('dados', 'Dados', [
-  'Elige bajo, siete o alto y una ficha.',
+  'Elige bajo, siete o alto y toca las fichas para armar tu apuesta (se van sumando).',
   'Se tiran 2 dados y se suman.',
   'Bajo (2 a 6) y alto (8 a 12) pagan 2 veces la ficha.',
   'Siete paga 5 veces la ficha.'

@@ -39,7 +39,7 @@
 
     <section class="panel-apuesta">
       <div class="bloque">
-        <span class="mini-lbl">Elige tu ficha</span>
+        <span class="mini-lbl">Toca fichas para apostar (se suman)</span>
         <div class="chips-row">
           <div class="chip c10"  data-valor="10">10</div>
           <div class="chip c50"  data-valor="50">50</div>
@@ -50,12 +50,15 @@
       </div>
       <div class="bloque">
         <span class="mini-lbl">Apuesta</span>
-        <span class="apuesta-monto" id="apuesta">$0</span>
+        <div class="apuesta-row">
+          <span class="apuesta-monto" id="apuesta">$0</span>
+          <button class="btn-limpiar" id="btn-limpiar">Limpiar</button>
+        </div>
       </div>
     </section>
 
     <button class="btn-gold btn-jugar" id="btn-jugar" disabled>Jugar</button>
-    <div class="msg-resultado info" id="mensaje">Elige una ficha y presiona Jugar</div>
+    <div class="msg-resultado info" id="mensaje">Toca las fichas para armar tu apuesta y presiona Jugar</div>
 
     <section class="tabla-pagos">
       <span class="mini-lbl">Premios</span>

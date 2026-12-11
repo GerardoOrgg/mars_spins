@@ -102,6 +102,19 @@ body {
 .c500 { background: var(--gold); color: #000; }
 
 .apuesta-monto { display: block; font-size: 1.6rem; font-weight: 800; min-width: 90px; line-height: 46px; }
+.apuesta-row { display: flex; align-items: center; gap: 12px; height: 46px; }
+.btn-limpiar {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--text-muted);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.btn-limpiar:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
 
 .btn-jugar { max-width: 320px; font-size: 1.05rem; }
 .btn-jugar:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
