@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi actividad | Mars Spins</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/juegos.css" />
+  <link rel="stylesheet" href="css/paginas.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="principal.html" class="btn-back">← Volver al Lobby</a>
+    </div>
+    <div class="nav-right">
+      <div class="balance-chip">
+        <div class="balance-icon">$</div>
+        <div class="balance-info">
+          <span class="balance-lbl">Fichas Ficticias</span>
+          <span class="balance-val">$—</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <h1>Mi actividad</h1>
+    <p class="intro">Tus estadísticas y tus últimas 20 partidas.</p>
+
+    <section class="tarjetas">
+      <div class="tarjeta"><span>Tiempo de sesión</span><strong id="tiempo">—</strong></div>
+      <div class="tarjeta"><span>Partidas jugadas</span><strong id="jugadas">0</strong></div>
+      <div class="tarjeta"><span>Victorias</span><strong id="victorias">0</strong></div>
+      <div class="tarjeta"><span>Derrotas</span><strong id="derrotas">0</strong></div>
+      <div class="tarjeta"><span>Total apostado</span><strong id="apostado">$0</strong></div>
+      <div class="tarjeta"><span>Total ganado</span><strong id="ganado">$0</strong></div>
+      <div class="tarjeta"><span>Balance</span><strong id="balance">$0</strong></div>
+    </section>
+
+    <div class="mensaje-concientizacion" id="mensaje"></div>
+
+    <h2>Historial de partidas</h2>
+    <div class="panel tabla-wrap">
+      <table class="tabla">
+        <thead><tr><th>Fecha</th><th>Juego</th><th>Apuesta</th><th>Ganancia</th><th>Resultado</th></tr></thead>
+        <tbody id="historial"></tbody>
+      </table>
+      <p class="vacio" id="sin-partidas" hidden>Todavía no has jugado ninguna partida.</p>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/actividad.js"></script>
+</body>
+</html>

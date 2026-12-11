@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ranking | Mars Spins</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/juegos.css" />
+  <link rel="stylesheet" href="css/paginas.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="principal.html" class="btn-back">← Volver al Lobby</a>
+    </div>
+    <div class="nav-right">
+      <div class="balance-chip">
+        <div class="balance-icon">$</div>
+        <div class="balance-info">
+          <span class="balance-lbl">Fichas Ficticias</span>
+          <span class="balance-val">$—</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <h1>Ranking</h1>
+    <p class="intro">Los 10 jugadores con más saldo ficticio. Es solo por diversión: este saldo no vale dinero real.</p>
+
+    <div class="panel tabla-wrap">
+      <table class="tabla">
+        <thead><tr><th>Lugar</th><th>Jugador</th><th>Saldo ficticio</th></tr></thead>
+        <tbody id="ranking"></tbody>
+      </table>
+      <p class="vacio" id="sin-jugadores" hidden>Todavía no hay jugadores.</p>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    async function iniciar() {
+      const cuenta = await cargarCuenta();
+      const lista = await api('/api/ranking');
+      const medallas = ['🥇', '🥈', '🥉'];
+      document.getElementById('sin-jugadores').hidden = lista.length > 0;
+      document.getElementById('ranking').innerHTML = lista.map((j, i) => {
+        const clase = j.nombre === cuenta.nombre ? ' class="yo"' : '';
+        return `<tr${clase}><td>${medallas[i] || i + 1}</td><td>${j.nombre}</td><td>${formatoDinero(j.saldo)}</td></tr>`;
+      }).join('');
+    }
+    iniciar();
+  </script>
+</body>
+</html>

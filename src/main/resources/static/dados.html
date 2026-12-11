@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dados | Mars Spins</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/juegos.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="principal.html" class="btn-back">← Volver al Lobby</a>
+      <span class="brand-label">Mars Spins &bull; Dados</span>
+    </div>
+
+    <div class="nav-right">
+      <div class="balance-chip">
+        <div class="balance-icon">$</div>
+        <div class="balance-info">
+          <span class="balance-lbl">Fichas Ficticias</span>
+          <span class="balance-val">$—</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mesa">
+
+    <section class="dados">
+      <div class="dado" id="dado-1"></div>
+      <div class="dado" id="dado-2"></div>
+      <div class="suma-grande" id="suma">?</div>
+    </section>
+
+    <section class="panel-apuesta">
+      <div class="bloque">
+        <span class="mini-lbl">1. ¿Qué va a salir?</span>
+        <div class="opciones">
+          <button class="btn-opcion" data-apuesta="bajo">Bajo<small>2 a 6 · paga 2x</small></button>
+          <button class="btn-opcion" data-apuesta="siete">Siete<small>7 · paga 5x</small></button>
+          <button class="btn-opcion" data-apuesta="alto">Alto<small>8 a 12 · paga 2x</small></button>
+        </div>
+      </div>
+      <div class="bloque">
+        <span class="mini-lbl">2. Elige tu ficha</span>
+        <div class="chips-row">
+          <div class="chip c10"  data-valor="10">10</div>
+          <div class="chip c50"  data-valor="50">50</div>
+          <div class="chip c100" data-valor="100">100</div>
+          <div class="chip c200" data-valor="200">200</div>
+          <div class="chip c500" data-valor="500">500</div>
+        </div>
+      </div>
+    </section>
+
+    <button class="btn-gold btn-jugar" id="btn-tirar" disabled>Tirar dados</button>
+    <div class="msg-resultado info" id="mensaje">Elige bajo, siete o alto, escoge una ficha y tira</div>
+
+    <section class="grafica">
+      <span class="mini-lbl">Veces que ha salido cada suma</span>
+      <div class="barras" id="barras"></div>
+      <div class="sumas" id="sumas"></div>
+    </section>
+
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/dados.js"></script>
+</body>
+</html>

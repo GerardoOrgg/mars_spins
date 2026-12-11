@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administrador | Mars Spins</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/juegos.css" />
+  <link rel="stylesheet" href="css/paginas.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="principal.html" class="btn-back">← Ir al Lobby</a>
+      <span class="brand-label">Mars Spins &bull; Administrador</span>
+    </div>
+    <div class="nav-right">
+      <button class="btn-salir" onclick="cerrarSesion()">Salir</button>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <h1>Panel de administrador</h1>
+    <p class="form-error" id="error"></p>
+
+    <h2>Reportes de uso</h2>
+    <section class="tarjetas">
+      <div class="tarjeta"><span>Usuarios</span><strong id="r-usuarios">0</strong></div>
+      <div class="tarjeta"><span>Suspendidos</span><strong id="r-suspendidos">0</strong></div>
+      <div class="tarjeta"><span>Inicios de sesión</span><strong id="r-sesiones">0</strong></div>
+      <div class="tarjeta"><span>Partidas</span><strong id="r-partidas">0</strong></div>
+      <div class="tarjeta"><span>Total apostado</span><strong id="r-apostado">$0</strong></div>
+      <div class="tarjeta"><span>Total pagado</span><strong id="r-ganado">$0</strong></div>
+    </section>
+    <div class="panel" style="margin-top:12px">
+      <p>Partidas por juego</p>
+      <div class="barras-juego" id="r-juegos"></div>
+    </div>
+
+    <h2>Usuarios</h2>
+    <div class="panel tabla-wrap">
+      <table class="tabla">
+        <thead><tr><th>ID</th><th>Usuario</th><th>Correo</th><th>Registro</th><th>Saldo</th><th>Partidas</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody id="usuarios"></tbody>
+      </table>
+    </div>
+
+    <h2>Configuración</h2>
+    <section class="panel">
+      <form class="form-fila" id="form-saldo">
+        <div class="form-group">
+          <label class="field-label" for="saldo-inicial">Saldo ficticio inicial para cuentas nuevas</label>
+          <input class="field-input" id="saldo-inicial" type="number" min="1" step="1" required />
+        </div>
+        <button class="btn-gold" type="submit">Guardar</button>
+      </form>
+      <p class="ok-msg" id="ok-saldo"></p>
+      <p style="margin-top:14px">Juegos disponibles</p>
+      <div id="juegos"></div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

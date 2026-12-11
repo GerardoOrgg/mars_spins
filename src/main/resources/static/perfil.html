@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi perfil | Mars Spins</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/juegos.css" />
+  <link rel="stylesheet" href="css/paginas.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="principal.html" class="btn-back">← Volver al Lobby</a>
+    </div>
+    <div class="nav-right">
+      <div class="balance-chip">
+        <div class="balance-icon">$</div>
+        <div class="balance-info">
+          <span class="balance-lbl">Fichas Ficticias</span>
+          <span class="balance-val">$—</span>
+        </div>
+      </div>
+      <button class="btn-salir" onclick="cerrarSesion()">Salir</button>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <h1>Mi perfil</h1>
+
+    <section class="panel">
+      <dl class="datos">
+        <dt>Usuario</dt><dd id="p-nombre">—</dd>
+        <dt>Correo</dt><dd id="p-correo">—</dd>
+        <dt>Tipo de cuenta</dt><dd id="p-rol">—</dd>
+        <dt>Fecha de registro</dt><dd id="p-fecha">—</dd>
+      </dl>
+    </section>
+
+    <h2>Cambiar contraseña</h2>
+    <section class="panel">
+      <form id="form-contrasena">
+        <div class="form-group">
+          <label class="field-label" for="actual">Contraseña actual</label>
+          <input class="field-input" id="actual" type="password" required />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="nueva">Nueva contraseña</label>
+          <input class="field-input" id="nueva" type="password" placeholder="Mínimo 8 caracteres" required />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="confirmar">Confirmar nueva contraseña</label>
+          <input class="field-input" id="confirmar" type="password" required />
+        </div>
+        <p class="form-error" id="error"></p>
+        <button class="btn-gold" type="submit">Guardar contraseña</button>
+        <p class="ok-msg" id="ok"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    async function iniciar() {
+      const cuenta = await cargarCuenta();
+      document.getElementById('p-nombre').textContent = cuenta.nombre;
+      document.getElementById('p-correo').textContent = cuenta.correo;
+      document.getElementById('p-rol').textContent = cuenta.rol === 'admin' ? 'Administrador' : 'Jugador';
+      document.getElementById('p-fecha').textContent = cuenta.fechaRegistro.split('-').reverse().join('/');
+    }
+
+    document.getElementById('form-contrasena').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('error').textContent = '';
+      document.getElementById('ok').textContent = '';
+      try {
+        await api('/api/cuenta/contrasena', {
+          actual: document.getElementById('actual').value,
+          nueva: document.getElementById('nueva').value,
+          confirmar: document.getElementById('confirmar').value
+        });
+        e.target.reset();
+        document.getElementById('ok').textContent = 'Tu contraseña se cambió correctamente.';
+      } catch (err) {
+        document.getElementById('error').textContent = err.message;
+      }
+    });
+
+    iniciar();
+  </script>
+</body>
+</html>

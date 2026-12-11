@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tragamonedas | Mars Spins</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/juegos.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="principal.html" class="btn-back">← Volver al Lobby</a>
+      <span class="brand-label">Mars Spins &bull; Tragamonedas</span>
+    </div>
+
+    <div class="nav-right">
+      <div class="balance-chip">
+        <div class="balance-icon">$</div>
+        <div class="balance-info">
+          <span class="balance-lbl">Fichas Ficticias</span>
+          <span class="balance-val">$—</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mesa">
+
+    <section class="maquina">
+      <div class="maquina-titulo">MARS SLOTS</div>
+      <div class="rodillos">
+        <div class="rodillo" id="rodillo-0"><span>🍒</span></div>
+        <div class="rodillo" id="rodillo-1"><span>🔔</span></div>
+        <div class="rodillo" id="rodillo-2"><span class="siete">7</span></div>
+      </div>
+    </section>
+
+    <section class="panel-apuesta">
+      <div class="bloque">
+        <span class="mini-lbl">Elige tu ficha</span>
+        <div class="chips-row">
+          <div class="chip c10"  data-valor="10">10</div>
+          <div class="chip c50"  data-valor="50">50</div>
+          <div class="chip c100" data-valor="100">100</div>
+          <div class="chip c200" data-valor="200">200</div>
+          <div class="chip c500" data-valor="500">500</div>
+        </div>
+      </div>
+      <div class="bloque">
+        <span class="mini-lbl">Apuesta</span>
+        <span class="apuesta-monto" id="apuesta">$0</span>
+      </div>
+    </section>
+
+    <button class="btn-gold btn-jugar" id="btn-jugar" disabled>Jugar</button>
+    <div class="msg-resultado info" id="mensaje">Elige una ficha y presiona Jugar</div>
+
+    <section class="tabla-pagos">
+      <span class="mini-lbl">Premios</span>
+      <div id="tabla"></div>
+    </section>
+
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/tragamonedas.js"></script>
+</body>
+</html>
