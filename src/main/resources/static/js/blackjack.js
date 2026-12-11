@@ -164,8 +164,6 @@ async function dibujar(estado, nuevaMano = false) {
 
   if (estado.manoJugador.length > 0) {
     mostrarApuesta(estado.apuesta);
-    $('pila-info').textContent =
-      `Pila (mazo): ${estado.cartasEnPila} cartas · cada carta repartida es un pop() de la cima`;
   }
 
   const pill = $('estado-mano');
@@ -249,3 +247,12 @@ $('btn-doblar').addEventListener('click', () => accion('/api/blackjack/doblar', 
   ocupado = false;
   actualizarBotones();
 })();
+
+mostrarReglas('blackjack', 'Blackjack', [
+  'Elige tu apuesta y presiona Repartir.',
+  'Gana quien se acerque más a 21 sin pasarse.',
+  'J, Q y K valen 10; el As vale 11 o 1, lo que más te convenga.',
+  'Pedir te da otra carta, Plantarse le pasa el turno al dealer y Doblar duplica tu apuesta con una sola carta más.',
+  'El dealer pide cartas hasta tener 17 o más.',
+  'Ganar paga 2x, Blackjack con tus 2 primeras cartas paga 2.5x y en empate se te regresa la apuesta.'
+]);

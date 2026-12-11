@@ -32,8 +32,29 @@
     </div>
   </header>
 
+  <nav class="menu-cuenta">
+    <a href="actividad.html">Mi actividad</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="responsable.html">Juego responsable</a>
+    <a href="perfil.html">Mi perfil</a>
+    <a href="admin.html" id="link-admin" hidden>Administrar</a>
+  </nav>
+
   <section class="hero">
     <div class="hero-bg"></div>
+  </section>
+
+  <section class="fichas-gratis" id="fichas-gratis" hidden>
+    <div>
+      <strong>Te quedaste sin fichas</strong>
+      <span id="fichas-texto"></span>
+    </div>
+    <button class="btn-gold" id="btn-fichas" disabled>Recoger fichas gratis</button>
+  </section>
+
+  <section class="consejo">
+    <strong>Juega con responsabilidad:</strong> <span id="consejo"></span>
+    <a href="responsable.html">Saber más</a>
   </section>
 
   <section class="section" id="juegos">
@@ -47,7 +68,7 @@
         </div>
         <div class="game-body">
           <div class="game-title">Ruleta</div>
-          <button class="btn-play" onclick="window.location.href='ruleta.html'">Jugar</button>
+          <button class="btn-play" data-juego="ruleta" onclick="window.location.href='ruleta.html'">Jugar</button>
         </div>
       </div>
 
@@ -57,27 +78,27 @@
         </div>
         <div class="game-body">
           <div class="game-title">Black Jack</div>
-          <button class="btn-play" onclick="window.location.href='blackjack.html'">Jugar</button>
+          <button class="btn-play" data-juego="blackjack" onclick="window.location.href='blackjack.html'">Jugar</button>
         </div>
       </div>
 
-      <div class="game-card proximamente">
+      <div class="game-card">
         <div class="game-thumb thumb-slots">
           <img class="game-art" src="img/juegos/tragamonedas.svg" alt="Tragamonedas" />
         </div>
         <div class="game-body">
           <div class="game-title">Tragamonedas</div>
-          <button class="btn-play" disabled>Próximamente</button>
+          <button class="btn-play" data-juego="tragamonedas" onclick="window.location.href='tragamonedas.html'">Jugar</button>
         </div>
       </div>
 
-      <div class="game-card proximamente">
+      <div class="game-card">
         <div class="game-thumb thumb-dados">
           <img class="game-art" src="img/juegos/dados.svg" alt="Dados" />
         </div>
         <div class="game-body">
           <div class="game-title">Dados</div>
-          <button class="btn-play" disabled>Próximamente</button>
+          <button class="btn-play" data-juego="dados" onclick="window.location.href='dados.html'">Jugar</button>
         </div>
       </div>
 
@@ -85,14 +106,12 @@
   </section>
 
   <footer class="footer">
-    <div class="footer-grid"></div>
+    <p class="footer-desc">Mars Spins es un simulador: el dinero es ficticio, no tiene valor real y nunca se te pedirá dinero de verdad.</p>
+    <p class="footer-desc">Si sientes que las apuestas te están afectando, llama a la Línea de la Vida: <strong>800 911 2000</strong> (gratis, las 24 horas).</p>
   </footer>
 
   <script src="js/api.js"></script>
-  <script>
-
-    cargarCuenta();
-  </script>
+  <script src="js/principal.js"></script>
 
 </body>
 </html>

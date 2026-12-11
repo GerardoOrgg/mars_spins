@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.marsspins</groupId>
+    <groupId>mx.edu.utez</groupId>
     <artifactId>mars-spins</artifactId>
     <version>1.0.0</version>
     <name>Mars Spins</name>

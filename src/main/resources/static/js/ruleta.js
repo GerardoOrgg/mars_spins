@@ -144,7 +144,7 @@ function pintarHistorial(lista) {
 function pintarArreglo() {
   $('arreglo').innerHTML = casillas.map((c, i) => {
     const p = partes(c);
-    return `<div class="celda ${p.color}" id="celda-${i}" data-indice="${i}"><small>[${i}]</small>${p.numero}</div>`;
+    return `<div class="celda ${p.color}" id="celda-${i}" data-indice="${i}">${p.numero}</div>`;
   }).join('');
   document.querySelectorAll('.celda').forEach(celda => {
     celda.addEventListener('click', () => {
@@ -171,11 +171,11 @@ function mostrarBusqueda(resultado) {
   $('ordenados').innerHTML = numeros.map((n, i) => {
     const p = partes(casillas[n]);
     const clase = i === resultado.posicionEncontrada ? ' encontrado' : '';
-    return `<div class="caja ${p.color}${clase}"><small>[${i}]</small>${n}</div>`;
+    return `<div class="caja ${p.color}${clase}">${n}</div>`;
   }).join('');
   $('busqueda-texto').textContent = resultado.posicionEncontrada >= 0
-    ? `Busqueda.binaria(numeros, ${resultado.indice}) = ${resultado.posicionEncontrada} → el ${resultado.indice} está en tus números`
-    : `Busqueda.binaria(numeros, ${resultado.indice}) = -1 → el ${resultado.indice} no está en tus números`;
+    ? `¡El ${resultado.indice} está en tus números!`
+    : `El ${resultado.indice} no está en tus números`;
 }
 
 document.querySelectorAll('.btn-color').forEach(btn => {
@@ -236,7 +236,7 @@ $('btn-girar').addEventListener('click', async () => {
   saldo = resultado.saldo;
   mostrarSaldo(saldo);
 
-  const salio = `Salió ${resultado.casilla} (ruleta[${resultado.indice}])`;
+  const salio = `Salió el ${resultado.casilla}`;
   if (resultado.gano) {
     mostrarMensaje(`${salio} · ¡Ganaste ${formatoDinero(resultado.ganancia)}!`);
   } else {
@@ -260,3 +260,11 @@ $('btn-girar').addEventListener('click', async () => {
   }
   actualizar();
 })();
+
+mostrarReglas('ruleta', 'Ruleta', [
+  'Elige una ficha de 10 a 500.',
+  'Toca uno o varios números: si sale uno de los tuyos, ganas 36 veces la ficha.',
+  'También puedes apostar a rojo o negro: si atinas, ganas 2 veces la ficha.',
+  'Cada número y el color cuentan como una apuesta: se cobra una ficha por cada una.',
+  'El 0 es verde: no cuenta como rojo ni negro.'
+]);

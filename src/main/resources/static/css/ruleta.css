@@ -250,7 +250,6 @@ body {
   opacity: .8;
   transition: transform .1s, opacity .1s;
 }
-.celda small { font-size: 0.55rem; font-weight: 500; opacity: .6; }
 .celda.marcada { opacity: 1; border-color: var(--gold); transform: scale(1.12); box-shadow: 0 0 14px rgba(245,190,56,0.55); }
 
 .bola.espera { background: #1e1b34; color: var(--gold); }
@@ -294,6 +293,12 @@ body {
   border: 2px solid transparent;
   opacity: .75;
 }
-.caja small { font-size: 0.58rem; font-weight: 500; opacity: .7; }
 .caja.encontrado { opacity: 1; border-color: var(--gold); transform: scale(1.12); box-shadow: 0 0 16px rgba(245,190,56,0.6); }
 .busqueda-texto { font-family: 'Space Grotesk', monospace; font-size: 0.85rem; color: var(--gold); }
+
+@media (max-width: 600px) {
+  .zona-resultado { flex-direction: column; gap: 16px; }
+  .rueda-wrap { width: 240px; height: 240px; }
+  .historial-wrap { min-width: 0; text-align: center; }
+  .historial { justify-content: center; }
+}
