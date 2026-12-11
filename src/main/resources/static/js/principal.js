@@ -10,7 +10,7 @@ let espera = 0;
 
 function pintarFichas(cuenta) {
   const tarjeta = document.getElementById('fichas-gratis');
-  tarjeta.hidden = cuenta.saldo >= 10 || cuenta.rol === 'admin';
+  tarjeta.hidden = cuenta.saldo >= 10;
   espera = cuenta.esperaFichas;
   actualizarEspera();
 }

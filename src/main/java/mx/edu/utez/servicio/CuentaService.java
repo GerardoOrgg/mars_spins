@@ -18,7 +18,7 @@ public class CuentaService {
 
     public CuentaService(ConfiguracionService configuracion) {
         this.configuracion = configuracion;
-        agregar("admin", "admin@marsspins.mx", "admin1234", "admin", 0);
+        agregar("admin", "admin@marsspins.mx", "admin1234", "admin", configuracion.getSaldoInicial());
     }
 
     public TAD_CuentaUsuario registrar(String usuario, String correo, String contrasena, String confirmar) {
