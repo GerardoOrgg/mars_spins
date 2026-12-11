@@ -42,10 +42,13 @@ function actualizar() {
   if (color) {
     partesDetalle.push(color);
   }
-  $('apuesta').textContent = formatoDinero(totalApuesta());
-  $('apuesta-detalle').textContent = partesDetalle.length
-    ? partesDetalle.join(' + ') + (ficha ? ' · ' + formatoDinero(ficha) + ' c/u' : ' · elige una ficha')
-    : 'Sin apuestas';
+  if (partesDetalle.length) {
+    $('apuesta').textContent = formatoDinero(totalApuesta());
+    $('apuesta-detalle').textContent = partesDetalle.join(' + ') + (ficha ? ' · ' + formatoDinero(ficha) + ' c/u' : ' · elige una ficha');
+  } else {
+    $('apuesta').textContent = formatoDinero(ficha);
+    $('apuesta-detalle').textContent = ficha ? 'Ahora toca un número o un color' : 'Sin apuestas';
+  }
   $('btn-girar').disabled = girando || ficha <= 0 || cantidadApuestas() === 0 || totalApuesta() > saldo;
 }
 
